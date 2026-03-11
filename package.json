@@ -1,0 +1,17 @@
+{
+  "name": "sigmapsikappa-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Sigma Psi Kappa hosted on GitHub.",
+  "scripts": {
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "sigma-psi-kappa",
+    "website",
+    "static-site"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
