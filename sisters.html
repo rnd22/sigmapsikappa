@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sigma Psi Kappa — Sisters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="branding">
+        <div class="crest">ΣΨΚ</div>
+        <div class="brand-text">
+          <h1>Sigma Psi Kappa</h1>
+          <p class="tagline">Sisters' Archive</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container split" id="gate">
+        <div>
+          <h2>Private Sisters' Space</h2>
+          <p>
+            This section of the site is intended for Sigma Psi Kappa sisters only.
+            Enter the shared passcode to view our history, memories, and internal resources.
+          </p>
+        </div>
+        <form class="card form-card" id="passcode-form">
+          <h3>Enter Sisters' Passcode</h3>
+          <p class="form-note">
+            This is a simple passcode gate meant to keep the page semi-private.
+            It is <strong>not</strong> a substitute for true secure authentication.
+          </p>
+          <label>
+            Passcode
+            <input type="password" id="passcode-input" placeholder="Shared passcode" required />
+          </label>
+          <button type="submit" class="btn primary">
+            Enter
+          </button>
+          <p id="passcode-error" class="form-note" style="color:#fca5a5; display:none;">
+            Incorrect passcode. Please try again.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="archive" style="display:none;">
+      <div class="container">
+        <h2>Sigma Psi Kappa History & Archive</h2>
+        <p class="section-intro">
+          This page is here so that, even as the organization winds down, our story and the work of
+          our sisters are preserved in one place.
+        </p>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <h3>Founding Story</h3>
+            <p>
+              Founding story, why Sigma Psi Kappa was created, who the
+              founders were, etc.
+            </p>
+          </article>
+          <article class="value-card">
+            <h3>Timeline</h3>
+            <p>
+              Add key milestones: new member classes, major service projects, leadership changes,
+              awards, retreats, and events that defined each year.
+            </p>
+          </article>
+          <article class="value-card">
+            <h3>Legacy</h3>
+            <p>
+              Share reflections on the impact Sigma Psi Kappa has had on campus, community,
+              and your lives, what we want remembered most.
+            </p>
+          </article>
+        </div>
+
+        <div class="section" style="padding-top:2.5rem;">
+          <div class="split">
+            <div>
+              <h3>Photo & Memory Gallery</h3>
+              <p>
+                Link to shared photo albums (Google Photos, Drive, etc.) or embed 
+                images (visual scrapbook)
+              </p>
+              <ul class="contact-card">
+                <li><strong>Photos:</strong> Add links to albums for each year or maybe class.</li>
+                <li><strong>Retreats:</strong> Favorite memories & traditions</li>
+                <li><strong>Quotes:</strong> Get quotes from sisters about what ΣΨΚ means to them.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Documents & Resources</h3>
+              <p class="form-note">
+                This section will link to PDFs or shared drives that we want to keep for
+                historical reference:
+              </p>
+              <ul>
+                <li>Constitution & bylaws</li>
+                <li>Officer position descriptions</li>
+                <li>Event planning docs and templates</li>
+                <li>Old recruitment materials</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="padding-top:1.5rem;">
+          <div class="card">
+            <h3>Messages to Future You</h3>
+            <p class="form-note">
+              Even if the organization is no longer active, you can leave messages here for
+              future reunions, group chats, etc.
+            </p>
+            <p style="margin-top:0.5rem;">
+              To add:
+            </p>
+            <ul>
+              <li>Letters to your younger selves or to future sisters.</li>
+              <li>Contact info and ways to stay in touch as an alum network.</li>
+              <li>Any final notes about how to access shared drives or archives.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Sigma Psi Kappa. Sisters' Archive.</p>
+      <p class="footer-small">
+        This page is for Sigma Psi Kappa sisters only. Please do not share the contents publicly.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Same dynamic year as main site
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Simple passcode gate (client-side only, not strong security)
+    (function () {
+      const FORM = document.getElementById("passcode-form");
+      const INPUT = document.getElementById("passcode-input");
+      const ERROR = document.getElementById("passcode-error");
+      const ARCHIVE = document.getElementById("archive");
+      const GATE = document.getElementById("gate");
+
+      // TODO: Replace this with your real shared passcode
+      const PASScode = "NJITTIGERS";
+
+      function unlock() {
+        GATE.style.display = "none";
+        ARCHIVE.style.display = "";
+      }
+
+      FORM.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const value = (INPUT.value || "").trim();
+
+        if (!value) return;
+
+        if (value === PASScode) {
+          ERROR.style.display = "none";
+          unlock();
+        } else {
+          ERROR.style.display = "block";
+        }
+      });
+
+      // Optional: allow quick access via URL fragment like ?sisters=SIGMA2026
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("sisters");
+      if (fromQuery && fromQuery === PASScode) {
+        unlock();
+      }
+    })();
+  </script>
+</body>
+</html>
+
